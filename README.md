@@ -107,7 +107,7 @@ to the path of your Java installation directory.
     $ make windows
 
     # Build Linux binaries for 32- and 64-bit x86, 32-bit ARMv5/v6/v7/v8,
-    # 64-bit ARMv8, and 32-bit PPC.
+    # 64-bit ARMv8, 32-bit PPC, and 64-bit RISC-V.
     $ make linux
 
     # Build only 32- or 64-bit x86 Linux binaries, respectively.
@@ -119,6 +119,9 @@ to the path of your Java installation directory.
 
     # Build the PPC binaries.
     $ make ppc
+
+    # Build the 64-bit RISC-V binary.
+    $ make riscv64
 
     # Build 64-bit x86 macOS binaries. This requires a macOS build host.
     $ make osxintel

@@ -101,11 +101,12 @@ crosstools:
 	            $(GCC)-arm-linux-gnueabihf \
 	            $(GCC)-aarch64-linux-gnu \
 	            gcc-mingw-w64 \
-	            $(GCC)-powerpc-linux-gnu
+	            $(GCC)-powerpc-linux-gnu \
+	            $(GCC)-riscv64-linux-gnu
 
 # Does not include Android, because Android toolchains are large, not commonly
 # available, and the resulting library is not typically desired.
-linux: linux32 linux64 arm ppc
+linux: linux32 linux64 arm ppc riscv64
 LINUX_CFLAGS := -I$(JAVA_HOME)/include/linux
 # Source fortification (-D_FORTIFY_SOURCE) are great, but some of the runtime
 # checks are only available in newer versions of glibc. Disabling this for
@@ -221,6 +222,25 @@ ppc: export CC := powerpc-linux-gnu-$(GCC)
 ppc: export CFLAGS += $(LINUX_CFLAGS)
 ppc: export platform := linux/PPC
 ppc:
+	$(MAKE) -f natives.mk
+
+# Requires gcc-riscv64-linux-gnu.
+#
+# RV64GC with the LP64D ABI is the baseline of the Linux distributions for
+# RISC-V. We set it explicitly, because the default of a toolchain can be a
+# newer profile (e.g., RVA23 on Ubuntu 25.10), and a library built for that
+# doesn't work on older hardware.
+#
+# Older versions of GCC (e.g., GCC 8) don't mark the objects they compile for
+# RISC-V as not needing an executable stack. The linker then leaves the stack
+# permissions out of the library, and the JVM warns that the library “might
+# have disabled stack guard” when loading it. So we tell the linker explicitly
+# that the stack doesn't need to be executable.
+riscv64: export CC := riscv64-linux-gnu-$(GCC)
+riscv64: export CFLAGS += $(LINUX_CFLAGS) -march=rv64gc -mabi=lp64d
+riscv64: export LDFLAGS += -march=rv64gc -mabi=lp64d -Wl,-z,noexecstack
+riscv64: export platform := linux/RISCV_64
+riscv64:
 	$(MAKE) -f natives.mk
 
 # Requires a macOS host.
