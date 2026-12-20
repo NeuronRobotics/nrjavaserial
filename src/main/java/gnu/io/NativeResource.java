@@ -178,6 +178,8 @@ public class NativeResource {
 				}
 			}else if(OSUtil.isPPC()) {
 				file = "/native/linux/PPC/" + name;
+			}else if(OSUtil.isRISCV64()) {
+				file = "/native/linux/RISCV_64/" + name;
 			}else {
 				if(OSUtil.is64Bit()) {
 					file="/native/linux/x86_64/" + name;
@@ -298,13 +300,16 @@ public class NativeResource {
 	private static class OSUtil {
 		public static boolean is64Bit() {
 			////System.out.println("Arch: "+getOsArch());
-			return getOsArch().startsWith("x86_64") || getOsArch().startsWith("amd64")  || getOsArch().startsWith("aarch64");
+			return getOsArch().startsWith("x86_64") || getOsArch().startsWith("amd64")  || getOsArch().startsWith("aarch64") || isRISCV64();
 		}
 		public static boolean isARM() {
 			return getOsArch().startsWith("arm") || getOsArch().startsWith("aarch");
 		}
 		public static boolean isPPC() {
 			return getOsArch().toLowerCase().contains("ppc");
+		}
+		public static boolean isRISCV64() {
+			return getOsArch().startsWith("riscv64");
 		}
 		public static boolean isWindows() {
 			////System.out.println("OS name: "+getOsName());

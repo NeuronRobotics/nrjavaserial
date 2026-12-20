@@ -9,7 +9,7 @@ jobs:
   # Java 8 for actually running Gradle to build the library.
 
   natives-linux-windows:
-    name: Linux (x86/ARM/PPC) and Windows native library compilation
+    name: Linux (x86/ARM/PPC/RISC-V) and Windows native library compilation
     runs-on: ubuntu-latest
     env:
       # The simplest way to produce a library with a low minimum glibc version
